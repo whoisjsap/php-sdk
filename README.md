@@ -1,10 +1,19 @@
 # WhoisJSONAPI PHP SDK
 
+[![PHP SDK CI](https://github.com/whoisjsap/php-sdk/actions/workflows/ci.yml/badge.svg?event=push&branch=main)](https://github.com/whoisjsap/php-sdk/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/github/v/tag/whoisjsap/php-sdk?sort=semver&label=version)](https://github.com/whoisjsap/php-sdk/tags)
+
 Use one synchronous client per credential for the six v1 lookups. Requires PHP 8.2 or later within PHP 8, with cURL and intl. The test matrix covers PHP 8.2–8.5.
 
 ## Installation and first lookup
 
-Once published, install with `composer require whoisjsonapi/php-sdk`. To try this checkout before publication, run `composer install` followed by `composer examples`. The offline example in `examples/offline.php` uses synthetic responses for all six operations and requires no token.
+Install [whoisjsonapi/php-sdk](https://packagist.org/packages/whoisjsonapi/php-sdk) with Composer.
+
+```sh
+composer require whoisjsonapi/php-sdk
+```
+
+To try the source checkout, run `composer install` followed by `composer examples`. The offline example in `examples/offline.php` uses synthetic responses for all six operations and requires no token.
 
 For a live lookup, set `WHOISJSONAPI_TOKEN` in your server environment. The client requires the token explicitly. Keep it out of application logs and browser code.
 
