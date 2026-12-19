@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "http/bearer_success",
+    "operation": "whois",
+    "input": "example.co.uk",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.co.uk",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "88",
+        "x-rate-limit-reset": "1796216400"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogeyJkb21haW4iOiAiZXhhbXBsZS5jby51ayIsICJzdGF0dXMiOiBbImFjdGl2ZSJdLCAiZG5zc2VjIjogZmFsc2V9LCAiZXh0cmEiOiB7InoiOiBbXSwgImEiOiBbXSwgIm51bGwiOiBudWxsLCAibnVtYmVycyI6IFs3LCAxLCAxZS0wOF0sICJ0ZXh0IjogIk3DvG5jaGVuIC8gPHRhZz4mIn19Cg=="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 88,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": {
+          "domain": "example.co.uk",
+          "status": [
+            "active"
+          ],
+          "dnssec": false
+        },
+        "extra": {
+          "z": [],
+          "a": [],
+          "null": null,
+          "numbers": [
+            7,
+            1,
+            1e-08
+          ],
+          "text": "München / <tag>&"
+        }
+      }
+    }
+  },
+  {
+    "id": "http/missing_token",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 401,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "www-authenticate": "Bearer realm=\"api\""
+      },
+      "bodyBase64": "IHsibmFtZSI6ICJVbmF1dGhvcml6ZWQiLCAibWVzc2FnZSI6ICJZb3VyIHJlcXVlc3Qgd2FzIG1hZGUgd2l0aCBpbnZhbGlkIGNyZWRlbnRpYWxzLiIsICJjb2RlIjogMCwgInN0YXR1cyI6IDQwMX0K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 401
+      },
+      "attempts": 1,
+      "error": "AuthenticationError",
+      "code": 0,
+      "serviceMessage": "Your request was made with invalid credentials."
+    }
+  },
+  {
+    "id": "bulk/mixed_cold",
+    "operation": "bulkWhois",
+    "input": [
+      "bulk-cold.com",
+      "a_b.com",
+      "bulk-missing.com",
+      "bulk-cold.com",
+      "bulk-invalidjson.com",
+      "bulk-mixed-error.com",
+      "bulk-wrong.com",
+      "bulk-cold-two.com"
+    ],
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/domains",
+      "query": {
+        "d": "bulk-cold.com,a_b.com,bulk-missing.com,bulk-cold.com,bulk-invalidjson.com,bulk-mixed-error.com,bulk-wrong.com,bulk-cold-two.com"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "90",
+        "x-rate-limit-reset": "1796216400"
+      },
+      "bodyBase64": "IHsiZG9tYWlucyI6IFt7ImRvbWFpbiI6IHsiZG9tYWluIjogImJ1bGstY29sZC5jb20iLCAic3RhdHVzIjogWyJhY3RpdmUiXSwgImRuc3NlYyI6IGZhbHNlfSwgImV4dHJhIjogeyJ6IjogW10sICJhIjogW10sICJudWxsIjogbnVsbCwgIm51bWJlcnMiOiBbNywgMSwgMWUtMDhdLCAidGV4dCI6ICJNw7xuY2hlbiAvIDx0YWc+JiJ9fSwgeyJkb21haW4iOiAiYV9iLmNvbSIsICJlcnJvciI6IHRydWUsICJtZXNzYWdlIjogImRvbWFpbiB3aG9pcyBkYXRhIGlzIGludmFsaWQiLCAiY29kZSI6ICJET01BSU5fSU5WQUxJRF9JTkZPIn0sIHsiZG9tYWluIjogImJ1bGstbWlzc2luZy5jb20iLCAiZXJyb3IiOiB0cnVlLCAibWVzc2FnZSI6ICJGaXh0dXJlIHJlY29yZCBtaXNzaW5nIiwgImNvZGUiOiAiTk9UX0ZPVU5EIn0sIHsiZG9tYWluIjogeyJkb21haW4iOiAiYnVsay1jb2xkLmNvbSIsICJzdGF0dXMiOiBbImFjdGl2ZSJdLCAiZG5zc2VjIjogZmFsc2V9LCAiZXh0cmEiOiB7InoiOiBbXSwgImEiOiBbXSwgIm51bGwiOiBudWxsLCAibnVtYmVycyI6IFs3LCAxLCAxZS0wOF0sICJ0ZXh0IjogIk3DvG5jaGVuIC8gPHRhZz4mIn19LCB7ImRvbWFpbiI6ICJidWxrLWludmFsaWRqc29uLmNvbSIsICJlcnJvciI6IHRydWUsICJtZXNzYWdlIjogImRvbWFpbiB3aG9pcyBkYXRhIGlzIGludmFsaWQiLCAiY29kZSI6ICJET01BSU5fSU5WQUxJRF9JTkZPIn0sIHsiZG9tYWluIjogImJ1bGstbWl4ZWQtZXJyb3IuY29tIiwgImVycm9yIjogdHJ1ZSwgIm1lc3NhZ2UiOiAiZG9tYWluIHdob2lzIGRhdGEgaXMgaW52YWxpZCIsICJjb2RlIjogIkRPTUFJTl9JTlZBTElEX0lORk8ifSwgeyJkb21haW4iOiAiYnVsay13cm9uZy5jb20iLCAiZXJyb3IiOiB0cnVlLCAibWVzc2FnZSI6ICJkb21haW4gd2hvaXMgZGF0YSBpcyBpbnZhbGlkIiwgImNvZGUiOiAiRE9NQUlOX0lOVkFMSURfSU5GTyJ9LCB7ImRvbWFpbiI6IHsiZG9tYWluIjogImJ1bGstY29sZC10d28uY29tIiwgInN0YXR1cyI6IFsiYWN0aXZlIl0sICJkbnNzZWMiOiBmYWxzZX0sICJleHRyYSI6IHsieiI6IFtdLCAiYSI6IFtdLCAibnVsbCI6IG51bGwsICJudW1iZXJzIjogWzcsIDEsIDFlLTA4XSwgInRleHQiOiAiTcO8bmNoZW4gLyA8dGFnPiYifX1dfQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 90,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domains": [
+          {
+            "domain": {
+              "domain": "bulk-cold.com",
+              "status": [
+                "active"
+              ],
+              "dnssec": false
+            },
+            "extra": {
+              "z": [],
+              "a": [],
+              "null": null,
+              "numbers": [
+                7,
+                1,
+                1e-08
+              ],
+              "text": "München / <tag>&"
+            }
+          },
+          {
+            "domain": "a_b.com",
+            "error": true,
+            "message": "domain whois data is invalid",
+            "code": "DOMAIN_INVALID_INFO"
+          },
+          {
+            "domain": "bulk-missing.com",
+            "error": true,
+            "message": "Fixture record missing",
+            "code": "NOT_FOUND"
+          },
+          {
+            "domain": {
+              "domain": "bulk-cold.com",
+              "status": [
+                "active"
+              ],
+              "dnssec": false
+            },
+            "extra": {
+              "z": [],
+              "a": [],
+              "null": null,
+              "numbers": [
+                7,
+                1,
+                1e-08
+              ],
+              "text": "München / <tag>&"
+            }
+          },
+          {
+            "domain": "bulk-invalidjson.com",
+            "error": true,
+            "message": "domain whois data is invalid",
+            "code": "DOMAIN_INVALID_INFO"
+          },
+          {
+            "domain": "bulk-mixed-error.com",
+            "error": true,
+            "message": "domain whois data is invalid",
+            "code": "DOMAIN_INVALID_INFO"
+          },
+          {
+            "domain": "bulk-wrong.com",
+            "error": true,
+            "message": "domain whois data is invalid",
+            "code": "DOMAIN_INVALID_INFO"
+          },
+          {
+            "domain": {
+              "domain": "bulk-cold-two.com",
+              "status": [
+                "active"
+              ],
+              "dnssec": false
+            },
+            "extra": {
+              "z": [],
+              "a": [],
+              "null": null,
+              "numbers": [
+                7,
+                1,
+                1e-08
+              ],
+              "text": "München / <tag>&"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bulk/denied",
+    "operation": "bulkWhois",
+    "input": [
+      "example.com"
+    ],
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/domains",
+      "query": {
+        "d": "example.com"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 403,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "9999",
+        "x-rate-limit-remaining": "9998",
+        "x-rate-limit-reset": "1796216400"
+      },
+      "bodyBase64": "IHsibmFtZSI6ICJGb3JiaWRkZW4iLCAibWVzc2FnZSI6ICJVcGdyYWRlIHlvdXIgcGxhbiB0byBnZXQgYWNjZXNzIHRvIHRoaXMgZmVhdHVyZSIsICJjb2RlIjogMCwgInN0YXR1cyI6IDQwM30K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 403,
+        "rateLimitLimit": 9999,
+        "rateLimitRemaining": 9998,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "error": "PermissionError",
+      "code": 0,
+      "serviceMessage": "Upgrade your plan to get access to this feature"
+    }
+  },
+  {
+    "id": "dns/bearer",
+    "operation": "dns",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "97",
+        "x-rate-limit-reset": "1796216400",
+        "x-requests-remaining": "97"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogImV4YW1wbGUuY29tIiwgImRvbWFpbl9hc2NpaSI6ICJleGFtcGxlLmNvbSIsICJzdGF0dXMiOiAic3VjY2VzcyIsICJyZXNvbHZlcl9wb2xpY3kiOiAiZGVmYXVsdCIsICJyZXF1ZXN0ZWRfdHlwZXMiOiBbIkEiLCAiQUFBQSIsICJNWCIsICJOUyIsICJUWFQiLCAiQ05BTUUiLCAiU09BIiwgIkNBQSJdLCAiZmV0Y2hlZF9hdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsICJleHBpcmVzX2F0IjogIjIwOTktMDEtMDFUMDA6MDA6MDBaIiwgInJlY29yZHMiOiB7IkEiOiBbeyJuYW1lIjogImV4YW1wbGUuY29tLiIsICJ0dGwiOiA2MDAsICJ2YWx1ZSI6ICIxOTIuMC4yLjEiLCAidHlwZSI6ICJBIn1dLCAiQUFBQSI6IFtdLCAiTVgiOiBbeyJ0eXBlIjogIk1YIiwgInByaW9yaXR5IjogMTAsICJleGNoYW5nZSI6ICJtYWlsLmV4YW1wbGUudGVzdC4ifV0sICJOUyI6IFtdLCAiVFhUIjogW3sidHlwZSI6ICJUWFQiLCAidmFsdWUiOiAiTcO8bmNoZW4vPHRhZz4ifV0sICJDTkFNRSI6IFtdLCAiU09BIjogW10sICJDQUEiOiBbXX0sICJ3YXJuaW5ncyI6IFtdfQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 97,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "example.com",
+        "domain_ascii": "example.com",
+        "status": "success",
+        "resolver_policy": "default",
+        "requested_types": [
+          "A",
+          "AAAA",
+          "MX",
+          "NS",
+          "TXT",
+          "CNAME",
+          "SOA",
+          "CAA"
+        ],
+        "fetched_at": "2026-01-01T00:00:00Z",
+        "expires_at": "2099-01-01T00:00:00Z",
+        "records": {
+          "A": [
+            {
+              "name": "example.com.",
+              "ttl": 600,
+              "value": "192.0.2.1",
+              "type": "A"
+            }
+          ],
+          "AAAA": [],
+          "MX": [
+            {
+              "type": "MX",
+              "priority": 10,
+              "exchange": "mail.example.test."
+            }
+          ],
+          "NS": [],
+          "TXT": [
+            {
+              "type": "TXT",
+              "value": "München/<tag>"
+            }
+          ],
+          "CNAME": [],
+          "SOA": [],
+          "CAA": []
+        },
+        "warnings": []
+      }
+    }
+  },
+  {
+    "id": "dns/partial",
+    "operation": "dns",
+    "input": "partial.test",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/partial.test",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "70",
+        "x-rate-limit-reset": "1796216400",
+        "x-requests-remaining": "70"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogInBhcnRpYWwudGVzdCIsICJkb21haW5fYXNjaWkiOiAicGFydGlhbC50ZXN0IiwgInN0YXR1cyI6ICJwYXJ0aWFsIiwgInJlc29sdmVyX3BvbGljeSI6ICJkZWZhdWx0IiwgInJlcXVlc3RlZF90eXBlcyI6IFsiQSIsICJBQUFBIiwgIk1YIiwgIk5TIiwgIlRYVCIsICJDTkFNRSIsICJTT0EiLCAiQ0FBIl0sICJmZXRjaGVkX2F0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDBaIiwgImV4cGlyZXNfYXQiOiAiMjA5OS0wMS0wMVQwMDowMDowMFoiLCAicmVjb3JkcyI6IHsiQSI6IFt7Im5hbWUiOiAicGFydGlhbC50ZXN0LiIsICJ0dGwiOiA2MDAsICJ2YWx1ZSI6ICIxOTIuMC4yLjEiLCAidHlwZSI6ICJBIn1dLCAiQUFBQSI6IFtdLCAiTVgiOiBbeyJ0eXBlIjogIk1YIiwgInByaW9yaXR5IjogMTAsICJleGNoYW5nZSI6ICJtYWlsLmV4YW1wbGUudGVzdC4ifV0sICJOUyI6IFtdLCAiVFhUIjogW3sidHlwZSI6ICJUWFQiLCAidmFsdWUiOiAiTcO8bmNoZW4vPHRhZz4ifV0sICJDTkFNRSI6IFtdLCAiU09BIjogW10sICJDQUEiOiBbXX0sICJ3YXJuaW5ncyI6IFt7ImNvZGUiOiAiRE5TX1RJTUVPVVQiLCAidHlwZSI6ICJBQUFBIn1dfQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 70,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "partial.test",
+        "domain_ascii": "partial.test",
+        "status": "partial",
+        "resolver_policy": "default",
+        "requested_types": [
+          "A",
+          "AAAA",
+          "MX",
+          "NS",
+          "TXT",
+          "CNAME",
+          "SOA",
+          "CAA"
+        ],
+        "fetched_at": "2026-01-01T00:00:00Z",
+        "expires_at": "2099-01-01T00:00:00Z",
+        "records": {
+          "A": [
+            {
+              "name": "partial.test.",
+              "ttl": 600,
+              "value": "192.0.2.1",
+              "type": "A"
+            }
+          ],
+          "AAAA": [],
+          "MX": [
+            {
+              "type": "MX",
+              "priority": 10,
+              "exchange": "mail.example.test."
+            }
+          ],
+          "NS": [],
+          "TXT": [
+            {
+              "type": "TXT",
+              "value": "München/<tag>"
+            }
+          ],
+          "CNAME": [],
+          "SOA": [],
+          "CAA": []
+        },
+        "warnings": [
+          {
+            "code": "DNS_TIMEOUT",
+            "type": "AAAA"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dns/nxdomain",
+    "operation": "dns",
+    "input": "missing.test",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/missing.test",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "72",
+        "x-rate-limit-reset": "1796216400",
+        "x-requests-remaining": "72"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogIm1pc3NpbmcudGVzdCIsICJkb21haW5fYXNjaWkiOiAibWlzc2luZy50ZXN0IiwgInN0YXR1cyI6ICJueGRvbWFpbiIsICJyZXNvbHZlcl9wb2xpY3kiOiAiZGVmYXVsdCIsICJyZXF1ZXN0ZWRfdHlwZXMiOiBbIkEiLCAiQUFBQSIsICJNWCIsICJOUyIsICJUWFQiLCAiQ05BTUUiLCAiU09BIiwgIkNBQSJdLCAiZmV0Y2hlZF9hdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsICJleHBpcmVzX2F0IjogIjIwOTktMDEtMDFUMDA6MDA6MDBaIiwgInJlY29yZHMiOiB7IkEiOiBbXSwgIkFBQUEiOiBbXSwgIk1YIjogW10sICJOUyI6IFtdLCAiVFhUIjogW10sICJDTkFNRSI6IFtdLCAiU09BIjogW10sICJDQUEiOiBbXX0sICJ3YXJuaW5ncyI6IFt7ImNvZGUiOiAiRE5TX05YRE9NQUlOIiwgIm1lc3NhZ2UiOiAiZG9tYWluIGRvZXMgbm90IGV4aXN0In1dfQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 72,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "missing.test",
+        "domain_ascii": "missing.test",
+        "status": "nxdomain",
+        "resolver_policy": "default",
+        "requested_types": [
+          "A",
+          "AAAA",
+          "MX",
+          "NS",
+          "TXT",
+          "CNAME",
+          "SOA",
+          "CAA"
+        ],
+        "fetched_at": "2026-01-01T00:00:00Z",
+        "expires_at": "2099-01-01T00:00:00Z",
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "MX": [],
+          "NS": [],
+          "TXT": [],
+          "CNAME": [],
+          "SOA": [],
+          "CAA": []
+        },
+        "warnings": [
+          {
+            "code": "DNS_NXDOMAIN",
+            "message": "domain does not exist"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dns/no_data",
+    "operation": "dns",
+    "input": "empty.test",
+    "options": {
+      "types": [
+        "AAAA",
+        "MX"
+      ]
+    },
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/empty.test",
+      "query": {
+        "types": "AAAA,MX"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "71",
+        "x-rate-limit-reset": "1796216400",
+        "x-requests-remaining": "71"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogImVtcHR5LnRlc3QiLCAiZG9tYWluX2FzY2lpIjogImVtcHR5LnRlc3QiLCAic3RhdHVzIjogIm5vX2RhdGEiLCAicmVzb2x2ZXJfcG9saWN5IjogImRlZmF1bHQiLCAicmVxdWVzdGVkX3R5cGVzIjogWyJBQUFBIiwgIk1YIl0sICJmZXRjaGVkX2F0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDBaIiwgImV4cGlyZXNfYXQiOiAiMjA5OS0wMS0wMVQwMDowMDowMFoiLCAicmVjb3JkcyI6IHsiQUFBQSI6IFtdLCAiTVgiOiBbXX0sICJ3YXJuaW5ncyI6IFt7ImNvZGUiOiAiRE5TX05PX0RBVEEiLCAibWVzc2FnZSI6ICJubyBETlMgcmVjb3JkcyBmb3VuZCBmb3IgcmVxdWVzdGVkIHR5cGVzIiwgInR5cGUiOiAiQUFBQSxNWCJ9XX0K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 71,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "empty.test",
+        "domain_ascii": "empty.test",
+        "status": "no_data",
+        "resolver_policy": "default",
+        "requested_types": [
+          "AAAA",
+          "MX"
+        ],
+        "fetched_at": "2026-01-01T00:00:00Z",
+        "expires_at": "2099-01-01T00:00:00Z",
+        "records": {
+          "AAAA": [],
+          "MX": []
+        },
+        "warnings": [
+          {
+            "code": "DNS_NO_DATA",
+            "message": "no DNS records found for requested types",
+            "type": "AAAA,MX"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "availability/bearer",
+    "operation": "domainStatus",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/status/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "79",
+        "x-rate-limit-reset": "562464"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogImV4YW1wbGUuY29tIiwgInN0YXR1cyI6ICJhY3RpdmUifQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 79,
+        "rateLimitReset": 562464
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "example.com",
+        "status": "active"
+      }
+    }
+  },
+  {
+    "id": "availability/no_records",
+    "operation": "domainStatus",
+    "input": "no-dns.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/status/no-dns.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "79",
+        "x-rate-limit-reset": "562464"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogIm5vLWRucy5jb20iLCAic3RhdHVzIjogImluYWN0aXZlIn0K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 79,
+        "rateLimitReset": 562464
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "no-dns.com",
+        "status": "inactive"
+      }
+    }
+  },
+  {
+    "id": "availability/invalid_label",
+    "operation": "domainStatus",
+    "input": "a_b.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/status/a_b.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "79",
+        "x-rate-limit-reset": "562464"
+      },
+      "bodyBase64": "IHsiZXJyb3IiOiAiZG9tYWluIHdob2lzIGRhdGEgaXMgaW52YWxpZCJ9Cg=="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 79,
+        "rateLimitReset": 562464
+      },
+      "attempts": 1,
+      "error": "ValidationError",
+      "code": null,
+      "serviceMessage": "domain whois data is invalid"
+    }
+  },
+  {
+    "id": "history/native_changes",
+    "operation": "whoisHistory",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com/history",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "30",
+        "x-rate-limit-reset": "1796216400",
+        "cache-control": "private, no-store"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogImV4YW1wbGUuY29tIiwgImhpc3Rvcnlfc3RhdHVzIjogInJlY29yZHNfYXZhaWxhYmxlIiwgInBhZ2Vfc3RhdHVzIjogImNoYW5nZXMiLCAiZXZlbnRzIjogW3sic291cmNlIjogIm5hdGl2ZSIsICJwcmV2aW91c19zb3VyY2UiOiAibmF0aXZlIiwgIm9ic2VydmVkX2F0IjogIjIwMjAtMDEtMDNUMTI6MDA6MDAuMDAwWiIsICJwcmV2aW91c19vYnNlcnZlZF9hdCI6ICIyMDIwLTAxLTAyVDEyOjAwOjAwLjAwMFoiLCAiY2hhbmdlcyI6IFt7InBhdGgiOiAicmVnaXN0cmFyLm5hbWUiLCAiYmVmb3JlIjogeyJzdGF0ZSI6ICJwcmVzZW50IiwgInZhbHVlIjogIlJlZ2lzdHJhciBCIn0sICJhZnRlciI6IHsic3RhdGUiOiAicHJlc2VudCIsICJ2YWx1ZSI6ICJSZWdpc3RyYXIgQyJ9fV19LCB7InNvdXJjZSI6ICJuYXRpdmUiLCAicHJldmlvdXNfc291cmNlIjogIm5hdGl2ZSIsICJvYnNlcnZlZF9hdCI6ICIyMDIwLTAxLTAyVDEyOjAwOjAwLjAwMFoiLCAicHJldmlvdXNfb2JzZXJ2ZWRfYXQiOiAiMjAyMC0wMS0wMVQxMjowMDowMC4wMDBaIiwgImNoYW5nZXMiOiBbeyJwYXRoIjogInJlZ2lzdHJhci5uYW1lIiwgImJlZm9yZSI6IHsic3RhdGUiOiAicHJlc2VudCIsICJ2YWx1ZSI6ICJSZWdpc3RyYXIgQSJ9LCAiYWZ0ZXIiOiB7InN0YXRlIjogInByZXNlbnQiLCAidmFsdWUiOiAiUmVnaXN0cmFyIEIifX0sIHsicGF0aCI6ICJkb21haW4ubmFtZV9zZXJ2ZXJzIiwgImJlZm9yZSI6IHsic3RhdGUiOiAicHJlc2VudCIsICJ2YWx1ZSI6IFsiYS5leGFtcGxlLmNvbSJdfSwgImFmdGVyIjogeyJzdGF0ZSI6ICJwcmVzZW50IiwgInZhbHVlIjogWyJiLmV4YW1wbGUuY29tIl19fV19XSwgIm9ic2VydmF0aW9uIjogbnVsbCwgImNvdmVyYWdlIjogeyJzY29wZSI6ICJyZXRhaW5lZF9kb21haW5fb2JzZXJ2YXRpb25zIiwgIm9ic2VydmF0aW9uX2NvdW50IjogMywgInVucmVhZGFibGVfb2JzZXJ2YXRpb25fY291bnQiOiAwLCAiZmlyc3Rfb2JzZXJ2ZWRfYXQiOiAiMjAyMC0wMS0wMVQxMjowMDowMC4wMDBaIiwgImxhc3Rfb2JzZXJ2ZWRfYXQiOiAiMjAyMC0wMS0wM1QxMjowMDowMC4wMDBaIiwgImFyY2hpdmVfY2hlY2tlZF9hdCI6IG51bGwsICJlbXB0eV92YWxpZF91bnRpbCI6IG51bGx9LCAicGFnaW5hdGlvbiI6IHsibGltaXQiOiAyMCwgImhhc19tb3JlIjogZmFsc2UsICJuZXh0X2N1cnNvciI6IG51bGx9fQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 30,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "example.com",
+        "history_status": "records_available",
+        "page_status": "changes",
+        "events": [
+          {
+            "source": "native",
+            "previous_source": "native",
+            "observed_at": "2020-01-03T12:00:00.000Z",
+            "previous_observed_at": "2020-01-02T12:00:00.000Z",
+            "changes": [
+              {
+                "path": "registrar.name",
+                "before": {
+                  "state": "present",
+                  "value": "Registrar B"
+                },
+                "after": {
+                  "state": "present",
+                  "value": "Registrar C"
+                }
+              }
+            ]
+          },
+          {
+            "source": "native",
+            "previous_source": "native",
+            "observed_at": "2020-01-02T12:00:00.000Z",
+            "previous_observed_at": "2020-01-01T12:00:00.000Z",
+            "changes": [
+              {
+                "path": "registrar.name",
+                "before": {
+                  "state": "present",
+                  "value": "Registrar A"
+                },
+                "after": {
+                  "state": "present",
+                  "value": "Registrar B"
+                }
+              },
+              {
+                "path": "domain.name_servers",
+                "before": {
+                  "state": "present",
+                  "value": [
+                    "a.example.com"
+                  ]
+                },
+                "after": {
+                  "state": "present",
+                  "value": [
+                    "b.example.com"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "observation": null,
+        "coverage": {
+          "scope": "retained_domain_observations",
+          "observation_count": 3,
+          "unreadable_observation_count": 0,
+          "first_observed_at": "2020-01-01T12:00:00.000Z",
+          "last_observed_at": "2020-01-03T12:00:00.000Z",
+          "archive_checked_at": null,
+          "empty_valid_until": null
+        },
+        "pagination": {
+          "limit": 20,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    }
+  },
+  {
+    "id": "history/unchanged",
+    "operation": "whoisHistory",
+    "input": "unchanged.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/unchanged.com/history",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "30",
+        "x-rate-limit-reset": "1796216400",
+        "cache-control": "private, no-store"
+      },
+      "bodyBase64": "IHsiZG9tYWluIjogInVuY2hhbmdlZC5jb20iLCAiaGlzdG9yeV9zdGF0dXMiOiAicmVjb3Jkc19hdmFpbGFibGUiLCAicGFnZV9zdGF0dXMiOiAib2JzZXJ2YXRpb24iLCAiZXZlbnRzIjogW10sICJvYnNlcnZhdGlvbiI6IHsic291cmNlIjogIm5hdGl2ZSIsICJvYnNlcnZlZF9hdCI6ICIyMDIwLTAxLTAyVDEyOjAwOjAwLjAwMFoiLCAibGFzdF9jaGVja2VkX2F0IjogIjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsICJ2YWx1ZXMiOiB7InJlZ2lzdHJhci5uYW1lIjogeyJzdGF0ZSI6ICJwcmVzZW50IiwgInZhbHVlIjogIlJFR0lTVFJBUiBBIn0sICJkb21haW4uY3JlYXRlZF9kYXRlIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn0sICJkb21haW4udXBkYXRlZF9kYXRlIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn0sICJkb21haW4uZXhwaXJhdGlvbl9kYXRlIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn0sICJkb21haW4ubmFtZV9zZXJ2ZXJzIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn0sICJkb21haW4uc3RhdHVzIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn0sICJkb21haW4uZG5zc2VjIjogeyJzdGF0ZSI6ICJ1bmF2YWlsYWJsZSIsICJyZWFzb24iOiAibm90X3JlY29yZGVkIn19LCAiY29tcGFyaXNvbiI6IHsic3RhdGUiOiAibm9fcHVibGljX2NoYW5nZXMiLCAibWVzc2FnZSI6ICJObyBjaGFuZ2VzIHdlcmUgZm91bmQgaW4gdGhlIGNvbXBhcmFibGUgcHVibGljIGZpZWxkcy4ifX0sICJjb3ZlcmFnZSI6IHsic2NvcGUiOiAicmV0YWluZWRfZG9tYWluX29ic2VydmF0aW9ucyIsICJvYnNlcnZhdGlvbl9jb3VudCI6IDIsICJ1bnJlYWRhYmxlX29ic2VydmF0aW9uX2NvdW50IjogMCwgImZpcnN0X29ic2VydmVkX2F0IjogIjIwMjAtMDEtMDFUMTI6MDA6MDAuMDAwWiIsICJsYXN0X29ic2VydmVkX2F0IjogIjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsICJhcmNoaXZlX2NoZWNrZWRfYXQiOiBudWxsLCAiZW1wdHlfdmFsaWRfdW50aWwiOiBudWxsfSwgInBhZ2luYXRpb24iOiB7ImxpbWl0IjogMjAsICJoYXNfbW9yZSI6IGZhbHNlLCAibmV4dF9jdXJzb3IiOiBudWxsfX0K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 30,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "data": {
+        "domain": "unchanged.com",
+        "history_status": "records_available",
+        "page_status": "observation",
+        "events": [],
+        "observation": {
+          "source": "native",
+          "observed_at": "2020-01-02T12:00:00.000Z",
+          "last_checked_at": "2020-01-02T12:00:00.000Z",
+          "values": {
+            "registrar.name": {
+              "state": "present",
+              "value": "REGISTRAR A"
+            },
+            "domain.created_date": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            },
+            "domain.updated_date": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            },
+            "domain.expiration_date": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            },
+            "domain.name_servers": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            },
+            "domain.status": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            },
+            "domain.dnssec": {
+              "state": "unavailable",
+              "reason": "not_recorded"
+            }
+          },
+          "comparison": {
+            "state": "no_public_changes",
+            "message": "No changes were found in the comparable public fields."
+          }
+        },
+        "coverage": {
+          "scope": "retained_domain_observations",
+          "observation_count": 2,
+          "unreadable_observation_count": 0,
+          "first_observed_at": "2020-01-01T12:00:00.000Z",
+          "last_observed_at": "2020-01-02T12:00:00.000Z",
+          "archive_checked_at": null,
+          "empty_valid_until": null
+        },
+        "pagination": {
+          "limit": 20,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    }
+  },
+  {
+    "id": "history/invalid_cursor",
+    "operation": "whoisHistory",
+    "input": "example.com",
+    "options": {
+      "cursor": "bad"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com/history",
+      "query": {
+        "cursor": "bad"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 400,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "x-rate-limit-limit": "100",
+        "x-rate-limit-remaining": "80",
+        "x-rate-limit-reset": "1796216400",
+        "cache-control": "private, no-store"
+      },
+      "bodyBase64": "IHsiZXJyb3IiOiB0cnVlLCAibWVzc2FnZSI6ICJUaGUgaGlzdG9yeSBjdXJzb3IgaXMgaW52YWxpZCBvciBleHBpcmVkLiIsICJjb2RlIjogIldIT0lTX0hJU1RPUllfSU5WQUxJRF9DVVJTT1IifQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 400,
+        "rateLimitLimit": 100,
+        "rateLimitRemaining": 80,
+        "rateLimitReset": 1796216400
+      },
+      "attempts": 1,
+      "error": "ValidationError",
+      "code": "WHOIS_HISTORY_INVALID_CURSOR",
+      "serviceMessage": "The history cursor is invalid or expired."
+    }
+  },
+  {
+    "id": "constructed/valid",
+    "operation": "sslCertificate",
+    "input": "api.example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/ssl/api.example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "x-rate-limit-remaining": "0"
+      },
+      "bodyBase64": "IHsiaG9zdG5hbWUiOiAiYXBpLmV4YW1wbGUuY29tIiwgInBvcnQiOiA0NDMsICJjaGVja2VkX2F0IjogIjIwMjYtMDItMDFUMDA6MDA6MDBaIiwgInN0YXR1cyI6ICJ2YWxpZCIsICJpc3N1ZXMiOiBbXSwgImNlcnRpZmljYXRlIjogeyJzdWJqZWN0X2NvbW1vbl9uYW1lIjogImFwaS5leGFtcGxlLmNvbSIsICJpc3N1ZXIiOiB7ImNvdW50cnkiOiAiVVMiLCAib3JnYW5pemF0aW9uIjogIkV4YW1wbGUiLCAiY29tbW9uX25hbWUiOiAiRXhhbXBsZSBDQSJ9LCAiZG5zX25hbWVzIjogWyJhcGkuZXhhbXBsZS5jb20iXSwgInZhbGlkX2Zyb20iOiAiMjAyNS0wMS0wMVQwMDowMDowMFoiLCAiZXhwaXJlc19hdCI6ICIyMDI2LTAzLTAxVDAwOjAwOjAwWiIsICJkYXlzX3JlbWFpbmluZyI6IDI4LCAic2VyaWFsX251bWJlciI6ICIwMSIsICJmaW5nZXJwcmludF9zaGEyNTYiOiAiQUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUI6QUIifX0K"
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitRemaining": 0
+      },
+      "attempts": 1,
+      "data": {
+        "hostname": "api.example.com",
+        "port": 443,
+        "checked_at": "2026-02-01T00:00:00Z",
+        "status": "valid",
+        "issues": [],
+        "certificate": {
+          "subject_common_name": "api.example.com",
+          "issuer": {
+            "country": "US",
+            "organization": "Example",
+            "common_name": "Example CA"
+          },
+          "dns_names": [
+            "api.example.com"
+          ],
+          "valid_from": "2025-01-01T00:00:00Z",
+          "expires_at": "2026-03-01T00:00:00Z",
+          "days_remaining": 28,
+          "serial_number": "01",
+          "fingerprint_sha256": "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB"
+        }
+      }
+    }
+  },
+  {
+    "id": "constructed/invalid",
+    "operation": "sslCertificate",
+    "input": "api.example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/ssl/api.example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "x-rate-limit-remaining": "0"
+      },
+      "bodyBase64": "IHsiaG9zdG5hbWUiOiAiYXBpLmV4YW1wbGUuY29tIiwgInBvcnQiOiA0NDMsICJjaGVja2VkX2F0IjogIjIwMjYtMDItMDFUMDA6MDA6MDBaIiwgInN0YXR1cyI6ICJpbnZhbGlkIiwgImlzc3VlcyI6IFsiZXhwaXJlZCJdLCAiY2VydGlmaWNhdGUiOiB7InN1YmplY3RfY29tbW9uX25hbWUiOiAiYXBpLmV4YW1wbGUuY29tIiwgImlzc3VlciI6IHsiY291bnRyeSI6ICJVUyIsICJvcmdhbml6YXRpb24iOiAiRXhhbXBsZSIsICJjb21tb25fbmFtZSI6ICJFeGFtcGxlIENBIn0sICJkbnNfbmFtZXMiOiBbImFwaS5leGFtcGxlLmNvbSJdLCAidmFsaWRfZnJvbSI6ICIyMDI1LTAxLTAxVDAwOjAwOjAwWiIsICJleHBpcmVzX2F0IjogIjIwMjYtMDEtMzFUMDA6MDA6MDBaIiwgImRheXNfcmVtYWluaW5nIjogLTEsICJzZXJpYWxfbnVtYmVyIjogIjAxIiwgImZpbmdlcnByaW50X3NoYTI1NiI6ICJBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQjpBQiJ9fQo="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 200,
+        "rateLimitRemaining": 0
+      },
+      "attempts": 1,
+      "data": {
+        "hostname": "api.example.com",
+        "port": 443,
+        "checked_at": "2026-02-01T00:00:00Z",
+        "status": "invalid",
+        "issues": [
+          "expired"
+        ],
+        "certificate": {
+          "subject_common_name": "api.example.com",
+          "issuer": {
+            "country": "US",
+            "organization": "Example",
+            "common_name": "Example CA"
+          },
+          "dns_names": [
+            "api.example.com"
+          ],
+          "valid_from": "2025-01-01T00:00:00Z",
+          "expires_at": "2026-01-31T00:00:00Z",
+          "days_remaining": -1,
+          "serial_number": "01",
+          "fingerprint_sha256": "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB"
+        }
+      }
+    }
+  },
+  {
+    "id": "constructed/unreachable",
+    "operation": "sslCertificate",
+    "input": "api.example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/ssl/api.example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 424,
+      "headers": {
+        "x-rate-limit-remaining": "0"
+      },
+      "bodyBase64": "IHsiZXJyb3IiOiB0cnVlLCAibWVzc2FnZSI6ICJUaGUgaG9zdCBpcyB1bnJlYWNoYWJsZS4iLCAiY29kZSI6ICJTU0xfSE9TVF9VTlJFQUNIQUJMRSJ9Cg=="
+    },
+    "expected": {
+      "meta": {
+        "statusCode": 424,
+        "rateLimitRemaining": 0
+      },
+      "attempts": 1,
+      "error": "ApiError",
+      "code": "SSL_HOST_UNREACHABLE",
+      "serviceMessage": "The host is unreachable."
+    }
+  },
+  {
+    "id": "constructed/empty-list",
+    "operation": "bulkWhois",
+    "input": [],
+    "options": {},
+    "expected": {
+      "error": "ValidationError",
+      "attempts": 0
+    }
+  }
+]

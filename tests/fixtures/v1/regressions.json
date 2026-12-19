@@ -1,0 +1,584 @@
+[
+  {
+    "id": "regression/empty-contacts",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJyZWdpc3RyYXIiOltdLCJyZWdpc3RyYW50IjpbXSwiYWRtaW5pc3RyYXRpdmUiOltdLCJ0ZWNobmljYWwiOltdLCJiaWxsaW5nIjpbXX0="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "data": {
+        "domain": {
+          "domain": "example.com",
+          "status": [
+            "active"
+          ]
+        },
+        "registrar": null,
+        "registrant": null,
+        "administrative": null,
+        "technical": null,
+        "billing": null
+      }
+    }
+  },
+  {
+    "id": "regression/mixed-empty-contact",
+    "operation": "bulkWhois",
+    "input": [
+      "example.com",
+      "missing.test"
+    ],
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/domains",
+      "query": {
+        "d": "example.com,missing.test"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW5zIjpbeyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJyZWdpc3RyYXIiOltdLCJyZWdpc3RyYW50IjpbXSwiYWRtaW5pc3RyYXRpdmUiOltdLCJ0ZWNobmljYWwiOltdLCJiaWxsaW5nIjpbXX0seyJkb21haW4iOiJtaXNzaW5nLnRlc3QiLCJlcnJvciI6dHJ1ZSwiY29kZSI6Ik5PVF9GT1VORCIsIm1lc3NhZ2UiOiJOb3QgZm91bmQifV19"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "data": {
+        "domains": [
+          {
+            "domain": {
+              "domain": "example.com",
+              "status": [
+                "active"
+              ]
+            },
+            "registrar": null,
+            "registrant": null,
+            "administrative": null,
+            "technical": null,
+            "billing": null
+          },
+          {
+            "domain": "missing.test",
+            "error": true,
+            "code": "NOT_FOUND",
+            "message": "Not found"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "regression/nonempty-contact-array",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJyZWdpc3RyYW50Ijpbe31dfQ=="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/reserved-dns",
+    "operation": "dns",
+    "input": "history",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/reserved-domainStatus",
+    "operation": "domainStatus",
+    "input": "history",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/reserved-whoisHistory",
+    "operation": "whoisHistory",
+    "input": "ssl",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/duplicate-type",
+    "operation": "dns",
+    "input": "example.com",
+    "options": {
+      "types": [
+        "A",
+        " a "
+      ]
+    },
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/unsupported-type",
+    "operation": "dns",
+    "input": "example.com",
+    "options": {
+      "types": [
+        "BOGUS"
+      ]
+    },
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/partial-normalized",
+    "operation": "dns",
+    "input": "example.com",
+    "options": {
+      "types": [
+        " a ",
+        "mx"
+      ]
+    },
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/example.com",
+      "query": {
+        "types": "A,MX"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOiJleGFtcGxlLmNvbSIsImRvbWFpbl9hc2NpaSI6ImV4YW1wbGUuY29tIiwic3RhdHVzIjoicGFydGlhbCIsInJlc29sdmVyX3BvbGljeSI6ImRlZmF1bHQiLCJyZXF1ZXN0ZWRfdHlwZXMiOlsiQSIsIk1YIl0sImZldGNoZWRfYXQiOm51bGwsImV4cGlyZXNfYXQiOm51bGwsInJlY29yZHMiOnsiQSI6W3sidHlwZSI6IkEiLCJ2YWx1ZSI6IjE5Mi4wLjIuMSJ9XSwiTVgiOltdfSwid2FybmluZ3MiOlt7ImNvZGUiOiJETlNfVElNRU9VVCIsInR5cGUiOiJNWCJ9XX0="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "data": {
+        "domain": "example.com",
+        "domain_ascii": "example.com",
+        "status": "partial",
+        "resolver_policy": "default",
+        "requested_types": [
+          "A",
+          "MX"
+        ],
+        "fetched_at": null,
+        "expires_at": null,
+        "records": {
+          "A": [
+            {
+              "type": "A",
+              "value": "192.0.2.1"
+            }
+          ],
+          "MX": []
+        },
+        "warnings": [
+          {
+            "code": "DNS_TIMEOUT",
+            "type": "MX"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "regression/missing-dns-group",
+    "operation": "dns",
+    "input": "example.com",
+    "options": {
+      "types": [
+        "A",
+        "MX"
+      ]
+    },
+    "request": {
+      "method": "GET",
+      "path": "/v1/dns/example.com",
+      "query": {
+        "types": "A,MX"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOiJleGFtcGxlLmNvbSIsImRvbWFpbl9hc2NpaSI6ImV4YW1wbGUuY29tIiwic3RhdHVzIjoicGFydGlhbCIsInJlc29sdmVyX3BvbGljeSI6ImRlZmF1bHQiLCJyZXF1ZXN0ZWRfdHlwZXMiOlsiQSIsIk1YIl0sImZldGNoZWRfYXQiOm51bGwsImV4cGlyZXNfYXQiOm51bGwsInJlY29yZHMiOnsiQSI6W119LCJ3YXJuaW5ncyI6W3siY29kZSI6IkROU19USU1FT1VUIiwidHlwZSI6Ik1YIn1dfQ=="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/missing-cursor",
+    "operation": "whoisHistory",
+    "input": "unchanged.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/unchanged.com/history",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOiJ1bmNoYW5nZWQuY29tIiwiaGlzdG9yeV9zdGF0dXMiOiJyZWNvcmRzX2F2YWlsYWJsZSIsInBhZ2Vfc3RhdHVzIjoib2JzZXJ2YXRpb24iLCJldmVudHMiOltdLCJvYnNlcnZhdGlvbiI6eyJzb3VyY2UiOiJuYXRpdmUiLCJvYnNlcnZlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsImxhc3RfY2hlY2tlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsInZhbHVlcyI6eyJyZWdpc3RyYXIubmFtZSI6eyJzdGF0ZSI6InByZXNlbnQiLCJ2YWx1ZSI6IlJFR0lTVFJBUiBBIn0sImRvbWFpbi5jcmVhdGVkX2RhdGUiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4udXBkYXRlZF9kYXRlIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmV4cGlyYXRpb25fZGF0ZSI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn0sImRvbWFpbi5uYW1lX3NlcnZlcnMiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4uc3RhdHVzIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmRuc3NlYyI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn19LCJjb21wYXJpc29uIjp7InN0YXRlIjoibm9fcHVibGljX2NoYW5nZXMiLCJtZXNzYWdlIjoiTm8gY2hhbmdlcyB3ZXJlIGZvdW5kIGluIHRoZSBjb21wYXJhYmxlIHB1YmxpYyBmaWVsZHMuIn19LCJjb3ZlcmFnZSI6eyJzY29wZSI6InJldGFpbmVkX2RvbWFpbl9vYnNlcnZhdGlvbnMiLCJvYnNlcnZhdGlvbl9jb3VudCI6MiwidW5yZWFkYWJsZV9vYnNlcnZhdGlvbl9jb3VudCI6MCwiZmlyc3Rfb2JzZXJ2ZWRfYXQiOiIyMDIwLTAxLTAxVDEyOjAwOjAwLjAwMFoiLCJsYXN0X29ic2VydmVkX2F0IjoiMjAyMC0wMS0wMlQxMjowMDowMC4wMDBaIiwiYXJjaGl2ZV9jaGVja2VkX2F0IjpudWxsLCJlbXB0eV92YWxpZF91bnRpbCI6bnVsbH0sInBhZ2luYXRpb24iOnsibGltaXQiOjIwLCJoYXNfbW9yZSI6dHJ1ZSwibmV4dF9jdXJzb3IiOm51bGx9fQ=="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/empty-cursor",
+    "operation": "whoisHistory",
+    "input": "unchanged.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/unchanged.com/history",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOiJ1bmNoYW5nZWQuY29tIiwiaGlzdG9yeV9zdGF0dXMiOiJyZWNvcmRzX2F2YWlsYWJsZSIsInBhZ2Vfc3RhdHVzIjoib2JzZXJ2YXRpb24iLCJldmVudHMiOltdLCJvYnNlcnZhdGlvbiI6eyJzb3VyY2UiOiJuYXRpdmUiLCJvYnNlcnZlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsImxhc3RfY2hlY2tlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsInZhbHVlcyI6eyJyZWdpc3RyYXIubmFtZSI6eyJzdGF0ZSI6InByZXNlbnQiLCJ2YWx1ZSI6IlJFR0lTVFJBUiBBIn0sImRvbWFpbi5jcmVhdGVkX2RhdGUiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4udXBkYXRlZF9kYXRlIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmV4cGlyYXRpb25fZGF0ZSI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn0sImRvbWFpbi5uYW1lX3NlcnZlcnMiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4uc3RhdHVzIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmRuc3NlYyI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn19LCJjb21wYXJpc29uIjp7InN0YXRlIjoibm9fcHVibGljX2NoYW5nZXMiLCJtZXNzYWdlIjoiTm8gY2hhbmdlcyB3ZXJlIGZvdW5kIGluIHRoZSBjb21wYXJhYmxlIHB1YmxpYyBmaWVsZHMuIn19LCJjb3ZlcmFnZSI6eyJzY29wZSI6InJldGFpbmVkX2RvbWFpbl9vYnNlcnZhdGlvbnMiLCJvYnNlcnZhdGlvbl9jb3VudCI6MiwidW5yZWFkYWJsZV9vYnNlcnZhdGlvbl9jb3VudCI6MCwiZmlyc3Rfb2JzZXJ2ZWRfYXQiOiIyMDIwLTAxLTAxVDEyOjAwOjAwLjAwMFoiLCJsYXN0X29ic2VydmVkX2F0IjoiMjAyMC0wMS0wMlQxMjowMDowMC4wMDBaIiwiYXJjaGl2ZV9jaGVja2VkX2F0IjpudWxsLCJlbXB0eV92YWxpZF91bnRpbCI6bnVsbH0sInBhZ2luYXRpb24iOnsibGltaXQiOjIwLCJoYXNfbW9yZSI6dHJ1ZSwibmV4dF9jdXJzb3IiOiIifX0="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/stale-cursor",
+    "operation": "whoisHistory",
+    "input": "unchanged.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/unchanged.com/history",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOiJ1bmNoYW5nZWQuY29tIiwiaGlzdG9yeV9zdGF0dXMiOiJyZWNvcmRzX2F2YWlsYWJsZSIsInBhZ2Vfc3RhdHVzIjoib2JzZXJ2YXRpb24iLCJldmVudHMiOltdLCJvYnNlcnZhdGlvbiI6eyJzb3VyY2UiOiJuYXRpdmUiLCJvYnNlcnZlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsImxhc3RfY2hlY2tlZF9hdCI6IjIwMjAtMDEtMDJUMTI6MDA6MDAuMDAwWiIsInZhbHVlcyI6eyJyZWdpc3RyYXIubmFtZSI6eyJzdGF0ZSI6InByZXNlbnQiLCJ2YWx1ZSI6IlJFR0lTVFJBUiBBIn0sImRvbWFpbi5jcmVhdGVkX2RhdGUiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4udXBkYXRlZF9kYXRlIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmV4cGlyYXRpb25fZGF0ZSI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn0sImRvbWFpbi5uYW1lX3NlcnZlcnMiOnsic3RhdGUiOiJ1bmF2YWlsYWJsZSIsInJlYXNvbiI6Im5vdF9yZWNvcmRlZCJ9LCJkb21haW4uc3RhdHVzIjp7InN0YXRlIjoidW5hdmFpbGFibGUiLCJyZWFzb24iOiJub3RfcmVjb3JkZWQifSwiZG9tYWluLmRuc3NlYyI6eyJzdGF0ZSI6InVuYXZhaWxhYmxlIiwicmVhc29uIjoibm90X3JlY29yZGVkIn19LCJjb21wYXJpc29uIjp7InN0YXRlIjoibm9fcHVibGljX2NoYW5nZXMiLCJtZXNzYWdlIjoiTm8gY2hhbmdlcyB3ZXJlIGZvdW5kIGluIHRoZSBjb21wYXJhYmxlIHB1YmxpYyBmaWVsZHMuIn19LCJjb3ZlcmFnZSI6eyJzY29wZSI6InJldGFpbmVkX2RvbWFpbl9vYnNlcnZhdGlvbnMiLCJvYnNlcnZhdGlvbl9jb3VudCI6MiwidW5yZWFkYWJsZV9vYnNlcnZhdGlvbl9jb3VudCI6MCwiZmlyc3Rfb2JzZXJ2ZWRfYXQiOiIyMDIwLTAxLTAxVDEyOjAwOjAwLjAwMFoiLCJsYXN0X29ic2VydmVkX2F0IjoiMjAyMC0wMS0wMlQxMjowMDowMC4wMDBaIiwiYXJjaGl2ZV9jaGVja2VkX2F0IjpudWxsLCJlbXB0eV92YWxpZF91bnRpbCI6bnVsbH0sInBhZ2luYXRpb24iOnsibGltaXQiOjIwLCJoYXNfbW9yZSI6ZmFsc2UsIm5leHRfY3Vyc29yIjoiZXh0cmEifX0="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/conflict-error",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJlcnJvciI6dHJ1ZX0="
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/conflict-errors",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJlcnJvcnMiOnRydWV9"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/conflict-errorCode",
+    "operation": "whois",
+    "input": "example.com",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/example.com",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJlcnJvckNvZGUiOnRydWV9"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/bulk-conflict",
+    "operation": "bulkWhois",
+    "input": [
+      "example.com",
+      "missing.test"
+    ],
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/domains",
+      "query": {
+        "d": "example.com,missing.test"
+      },
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJkb21haW5zIjpbeyJkb21haW4iOnsiZG9tYWluIjoiZXhhbXBsZS5jb20iLCJzdGF0dXMiOlsiYWN0aXZlIl19LCJlcnJvciI6dHJ1ZX0seyJkb21haW4iOiJtaXNzaW5nLnRlc3QiLCJlcnJvciI6dHJ1ZSwiY29kZSI6Ik5PVF9GT1VORCIsIm1lc3NhZ2UiOiJOb3QgZm91bmQifV19"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "error": "ResponseError",
+      "code": null
+    }
+  },
+  {
+    "id": "regression/empty-label",
+    "operation": "sslCertificate",
+    "input": "api..example.com",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/single-label",
+    "operation": "sslCertificate",
+    "input": "localhost",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/hyphen",
+    "operation": "sslCertificate",
+    "input": "-invalid.example.com",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/long-label",
+    "operation": "sslCertificate",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/long-host",
+    "operation": "sslCertificate",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "options": {},
+    "expected": {
+      "attempts": 0,
+      "error": "ValidationError"
+    }
+  },
+  {
+    "id": "regression/unicode-dot",
+    "operation": "sslCertificate",
+    "input": "API.例子。测试",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/ssl/api.xn--fsqu00a.xn--0zwm56d",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJob3N0bmFtZSI6ImFwaS54bi0tZnNxdTAwYS54bi0tMHp3bTU2ZCIsInBvcnQiOjQ0MywiY2hlY2tlZF9hdCI6IjIwMjYtMDItMDFUMDA6MDA6MDBaIiwic3RhdHVzIjoidmFsaWQiLCJpc3N1ZXMiOltdLCJjZXJ0aWZpY2F0ZSI6eyJzdWJqZWN0X2NvbW1vbl9uYW1lIjoiYXBpLnhuLS1mc3F1MDBhLnhuLS0wendtNTZkIiwiaXNzdWVyIjp7ImNvdW50cnkiOiJVUyIsIm9yZ2FuaXphdGlvbiI6IkV4YW1wbGUiLCJjb21tb25fbmFtZSI6IkV4YW1wbGUgQ0EifSwiZG5zX25hbWVzIjpbImFwaS54bi0tZnNxdTAwYS54bi0tMHp3bTU2ZCJdLCJ2YWxpZF9mcm9tIjoiMjAyNS0wMS0wMVQwMDowMDowMFoiLCJleHBpcmVzX2F0IjoiMjAyNi0wMy0wMVQwMDowMDowMFoiLCJkYXlzX3JlbWFpbmluZyI6MjgsInNlcmlhbF9udW1iZXIiOiIwMSIsImZpbmdlcnByaW50X3NoYTI1NiI6IkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCIn19"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "data": {
+        "hostname": "api.xn--fsqu00a.xn--0zwm56d",
+        "port": 443,
+        "checked_at": "2026-02-01T00:00:00Z",
+        "status": "valid",
+        "issues": [],
+        "certificate": {
+          "subject_common_name": "api.xn--fsqu00a.xn--0zwm56d",
+          "issuer": {
+            "country": "US",
+            "organization": "Example",
+            "common_name": "Example CA"
+          },
+          "dns_names": [
+            "api.xn--fsqu00a.xn--0zwm56d"
+          ],
+          "valid_from": "2025-01-01T00:00:00Z",
+          "expires_at": "2026-03-01T00:00:00Z",
+          "days_remaining": 28,
+          "serial_number": "01",
+          "fingerprint_sha256": "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB"
+        }
+      }
+    }
+  },
+  {
+    "id": "regression/punycode",
+    "operation": "sslCertificate",
+    "input": "api.xn--fsqu00a.xn--0zwm56d",
+    "options": {},
+    "request": {
+      "method": "GET",
+      "path": "/v1/ssl/api.xn--fsqu00a.xn--0zwm56d",
+      "query": {},
+      "authorization": "Bearer fixture-token"
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {},
+      "bodyBase64": "eyJob3N0bmFtZSI6ImFwaS54bi0tZnNxdTAwYS54bi0tMHp3bTU2ZCIsInBvcnQiOjQ0MywiY2hlY2tlZF9hdCI6IjIwMjYtMDItMDFUMDA6MDA6MDBaIiwic3RhdHVzIjoidmFsaWQiLCJpc3N1ZXMiOltdLCJjZXJ0aWZpY2F0ZSI6eyJzdWJqZWN0X2NvbW1vbl9uYW1lIjoiYXBpLnhuLS1mc3F1MDBhLnhuLS0wendtNTZkIiwiaXNzdWVyIjp7ImNvdW50cnkiOiJVUyIsIm9yZ2FuaXphdGlvbiI6IkV4YW1wbGUiLCJjb21tb25fbmFtZSI6IkV4YW1wbGUgQ0EifSwiZG5zX25hbWVzIjpbImFwaS54bi0tZnNxdTAwYS54bi0tMHp3bTU2ZCJdLCJ2YWxpZF9mcm9tIjoiMjAyNS0wMS0wMVQwMDowMDowMFoiLCJleHBpcmVzX2F0IjoiMjAyNi0wMy0wMVQwMDowMDowMFoiLCJkYXlzX3JlbWFpbmluZyI6MjgsInNlcmlhbF9udW1iZXIiOiIwMSIsImZpbmdlcnByaW50X3NoYTI1NiI6IkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCOkFCIn19"
+    },
+    "expected": {
+      "attempts": 1,
+      "meta": {
+        "statusCode": 200
+      },
+      "data": {
+        "hostname": "api.xn--fsqu00a.xn--0zwm56d",
+        "port": 443,
+        "checked_at": "2026-02-01T00:00:00Z",
+        "status": "valid",
+        "issues": [],
+        "certificate": {
+          "subject_common_name": "api.xn--fsqu00a.xn--0zwm56d",
+          "issuer": {
+            "country": "US",
+            "organization": "Example",
+            "common_name": "Example CA"
+          },
+          "dns_names": [
+            "api.xn--fsqu00a.xn--0zwm56d"
+          ],
+          "valid_from": "2025-01-01T00:00:00Z",
+          "expires_at": "2026-03-01T00:00:00Z",
+          "days_remaining": 28,
+          "serial_number": "01",
+          "fingerprint_sha256": "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB"
+        }
+      }
+    }
+  }
+]

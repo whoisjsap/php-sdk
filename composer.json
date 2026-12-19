@@ -1,0 +1,23 @@
+{
+    "name": "whoisjsonapi/php-sdk",
+    "description": "Synchronous PHP client for the six WhoisJSONAPI v1 lookups",
+    "type": "library",
+    "license": "Apache-2.0",
+    "require": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-intl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {"psr-4": {"WhoisJsonApi\\": "src/"}},
+    "autoload-dev": {"psr-4": {"WhoisJsonApi\\Tests\\": "tests/"}},
+    "scripts": {
+        "test": "phpunit --no-configuration --bootstrap vendor/autoload.php tests",
+        "analyse": "phpstan analyse --level=8 --no-progress src examples",
+        "examples": "php examples/offline.php"
+    },
+    "archive": {"exclude": ["/.git", "/.env*", "/auth.json", "/tasks", "/tests", "/vendor", "/.github", "/.gitignore", "/composer.lock", "/examples/offline.php", "/*.zip"]}
+}
